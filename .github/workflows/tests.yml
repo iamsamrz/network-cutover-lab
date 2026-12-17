@@ -32,8 +32,21 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.14'
+      - name: Install coverage
+        run: python -m pip install 'coverage==7.15.4'
+      - name: Measure unit test coverage
+        run: python -m coverage run -m unittest discover -s tests -v
       - name: Replay both cutover scenarios
-        run: python lab.py --output reports
+        run: python -m coverage run --append lab.py --output reports
+      - name: Generate coverage report
+        run: |
+          python -m coverage json -o coverage.json
+          {
+            echo '### Lab line and branch coverage'
+            echo '~~~text'
+            python -m coverage report -m
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Verify report files and show the walkthrough
         run: |
           jq -e '.rollback_to_closeout.status == "ready_to_close"
@@ -51,3 +64,17 @@ jobs:
           name: cutover-lab-reports
           path: reports/
           if-no-files-found: error
+      - name: Upload coverage report
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: coverage
+          path: coverage.json
+          if-no-files-found: error
+      - name: Enforce 95% coverage minimum
+        run: |
+          percent=$(jq -er '.totals.percent_covered | numbers' coverage.json)
+          if ! jq -en --argjson percent "$percent" '$percent >= 95' >/dev/null; then
+            echo "::error::Coverage is $percent%, below the 95% minimum."
+            exit 1
+          fi
+          echo "Coverage is $percent%, meeting the 95% minimum."

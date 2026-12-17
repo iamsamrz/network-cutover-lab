@@ -30,4 +30,4 @@ In the fictional retry, continuing as planned finishes at 11:50 p.m. local time.
 
 Open `reports/walkthrough.md` to follow both scenarios. `reports/summary.json` records the outcomes and pinned tool commits. The two scenario directories contain the JSON timeline, recovery and closeout reports, verified approval, start decision, progress forecast, and recovery options.
 
-GitHub Actions tests the lab on Python 3.9 and 3.14, runs both scenarios, and uploads the **cutover-lab-reports** artifact. Download it from a completed [Tests workflow run](https://github.com/iamsamrz/network-cutover-lab/actions/workflows/tests.yml). See the [changelog](CHANGELOG.md) and [contribution guide](CONTRIBUTING.md).
+GitHub Actions tests the lab on Python 3.9 and 3.14, runs both scenarios, and enforces 95% combined line and branch coverage. The replay uploads the **cutover-lab-reports** artifact and a separate coverage report. Download it from a completed [Tests workflow run](https://github.com/iamsamrz/network-cutover-lab/actions/workflows/tests.yml). See the [changelog](CHANGELOG.md) and [contribution guide](CONTRIBUTING.md).
