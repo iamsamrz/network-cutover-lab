@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 import unittest
 
-from lab import checkout, main, run_tool, verify_checkout
+from lab import checkout, main, require, run_tool, verify_checkout
 
 
 class LabTests(unittest.TestCase):
@@ -45,6 +45,11 @@ class LabTests(unittest.TestCase):
                 run_tool(script, report)
             self.assertEqual(run_tool(script, report, expected=3)["status"], "blocked")
             self.assertTrue(report.exists())
+
+    def test_scenario_assertion_reports_a_mismatch(self):
+        require(True, "expected outcome")
+        with self.assertRaisesRegex(ValueError, "unexpected scenario result"):
+            require(False, "unexpected scenario result")
 
     def test_existing_output_is_preserved(self):
         with tempfile.TemporaryDirectory() as temp:

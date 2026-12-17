@@ -5,3 +5,6 @@ coverage.json
 
 .tools/
 reports/
+
+.coverage
+coverage.json
