@@ -1,0 +1,33 @@
+# Network Cutover Lab
+
+[![Tests](https://github.com/iamsamrz/network-cutover-lab/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/iamsamrz/network-cutover-lab/actions/workflows/tests.yml)
+[![Latest release](https://img.shields.io/github/v/release/iamsamrz/network-cutover-lab)](https://github.com/iamsamrz/network-cutover-lab/releases/latest)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.9%2B-blue)](#quick-start)
+
+Run a fictional two-site network migration across the released cutover tools. The lab checks the scenario outcomes and saves a Markdown walkthrough alongside the JSON reports.
+
+## Quick start
+
+Use Python 3.9 or later and Git. From the repository root, run:
+
+```sh
+python3 lab.py
+```
+
+On the first run the lab downloads the v1.0.0 tool checkouts into `.tools/` and verifies each against [the commit lock](tools.lock.json). Subsequent runs reuse clean checkouts. Use `--offline` to require existing checkouts or `--tools-dir` to point at a directory containing pinned checkouts. For another run, use `--output` with a new directory name.
+
+## Scenarios
+
+| Scenario | Expected result |
+| --- | --- |
+| Rollback to closeout | PROCEED → HOLD → ROLL BACK, three verified evidence records, a pending Site B handoff, and READY TO CLOSE after fresh recovery evidence |
+| Parallel validation | Approved retry and START, a five-minute rollback shortfall after a delay, then an exact fit with parallel validation. The option that skips a required check is ineligible. |
+
+In the fictional retry, continuing as planned finishes at 11:50 p.m. local time. Parallel validation meets the 11:45 p.m. rollback cutoff exactly. The walkthrough and JSON reports use UTC.
+
+## Reports
+
+Open `reports/walkthrough.md` to follow both scenarios. `reports/summary.json` records the outcomes and pinned tool commits. The two scenario directories contain the JSON timeline, recovery and closeout reports, verified approval, start decision, progress forecast, and recovery options.
+
+GitHub Actions tests the lab on Python 3.9 and 3.14, runs both scenarios, and uploads the **cutover-lab-reports** artifact. Download it from a completed [Tests workflow run](https://github.com/iamsamrz/network-cutover-lab/actions/workflows/tests.yml). See the [changelog](CHANGELOG.md) and [contribution guide](CONTRIBUTING.md).
