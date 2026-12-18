@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Publish an offline Docker image and verify its exported walkthrough, decisions, and evidence in GitHub Actions.
+
 - Export standalone cutover decisions and their evidence verification records from the one-command replay.
 
 ## [v1.0.0](https://github.com/iamsamrz/network-cutover-lab/releases/tag/v1.0.0)

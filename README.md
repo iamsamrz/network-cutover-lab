@@ -17,6 +17,20 @@ python3 lab.py
 
 On the first run the lab downloads the v1.0.0 tool checkouts into `.tools/` and verifies each against [the commit lock](tools.lock.json). Subsequent runs reuse clean checkouts. Use `--offline` to require existing checkouts or `--tools-dir` to point at a directory containing pinned checkouts. For another run, use `--output` with a new directory name.
 
+## Run the lab with Docker
+
+From a writable directory without an existing `reports/` directory, run:
+
+```sh
+docker run --rm --platform linux/amd64 --network none \
+  --user "$(id -u):$(id -g)" --volume "$PWD:/output" \
+  ghcr.io/iamsamrz/network-cutover-lab:latest
+```
+
+The image bundles Python and the pinned cutover tools. Docker pulls the image on first use. The replay itself runs offline and writes the Markdown walkthrough, JSON decisions, and evidence verification records to `reports/` in the mounted directory. Pass `--output another-directory` after the image name to keep an existing run.
+
+See the [container package](https://github.com/users/iamsamrz/packages/container/package/network-cutover-lab) and the [Container replay workflow](https://github.com/iamsamrz/network-cutover-lab/actions/workflows/container.yml).
+
 ## Scenarios
 
 | Scenario | Expected result |
