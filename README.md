@@ -27,6 +27,8 @@ docker run --rm --pull=always --network none \
   ghcr.io/iamsamrz/network-cutover-lab:latest
 ```
 
+Download the reports from the verified replay without signing in: [AMD64 reports ZIP](https://www.samzemeer.com/reports/docker-replay/public-replay-amd64.zip) · [ARM64 reports ZIP](https://www.samzemeer.com/reports/docker-replay/public-replay-arm64.zip).
+
 The image bundles Python and the pinned cutover tools. Docker selects the native Linux image for AMD64 or ARM64, including ARM64 on Apple silicon with Docker Desktop. The replay itself runs offline and writes the Markdown walkthrough, JSON decisions, and evidence verification records to `reports/` in the mounted directory. Pass `--output another-directory` after the image name to keep an existing run.
 
 Actions verifies each architecture on a native runner and compares the exported reports byte for byte before publishing. See the [container package](https://github.com/users/iamsamrz/packages/container/package/network-cutover-lab) and the [Container replay workflow](https://github.com/iamsamrz/network-cutover-lab/actions/workflows/container.yml).
