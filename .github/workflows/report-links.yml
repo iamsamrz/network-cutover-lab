@@ -1,0 +1,24 @@
+name: Public report links
+
+on:
+  schedule:
+    - cron: '23 13 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/report-links.yml'
+      - 'scripts/check_report_links.py'
+
+permissions:
+  contents: read
+
+jobs:
+  check-report-links:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check all six public links and compare the reports
+        run: python3 scripts/check_report_links.py
