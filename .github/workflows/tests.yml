@@ -47,7 +47,7 @@ jobs:
             python -m coverage report -m
             echo '~~~'
           } >> "$GITHUB_STEP_SUMMARY"
-      - name: Verify report files and show the walkthrough
+      - name: Verify the walkthrough, decisions, and evidence
         run: |
           jq -e '.rollback_to_closeout.status == "ready_to_close"
                  and .rollback_to_closeout.verified_decisions == 3
@@ -60,13 +60,29 @@ jobs:
           jq -e '[.[].decision] == ["proceed", "hold", "roll_back"]' reports/rollback-to-closeout/decisions.json
           jq -e 'length == 3 and all(.[]; .status == "verified" and .differences == [] and
                  (.files.checks.sha256 | test("^[a-f0-9]{64}$")))' reports/rollback-to-closeout/evidence.json
-          cat reports/walkthrough.md >> "$GITHUB_STEP_SUMMARY"
+          test -s reports/walkthrough.md
       - name: Upload the lab walkthrough and JSON reports
+        id: replay-reports
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: cutover-lab-reports
           path: reports/
           if-no-files-found: error
+      - name: Summarize the cutover and link its evidence
+        env:
+          REPORTS_URL: ${{ steps.replay-reports.outputs.artifact-url }}
+        run: |
+          test -n "$REPORTS_URL"
+          decisions=$(jq -er 'map(.decision | gsub("_"; " ") | ascii_upcase) | join(" → ")' reports/rollback-to-closeout/decisions.json)
+          verified=$(jq -er '[.[] | select(.status == "verified")] | length' reports/rollback-to-closeout/evidence.json)
+          {
+            echo '## Two-site cutover replay'
+            echo
+            printf '**%s**\n\n' "$decisions"
+            printf 'Evidence Verifier accepted **%s** decision records. Fresh Site B recovery cleared the handoff and reached **READY TO CLOSE**.\n\n' "$verified"
+            printf '[Download the walkthrough and verified evidence](%s)\n\n' "$REPORTS_URL"
+            echo 'The ZIP includes `walkthrough.md`, `rollback-to-closeout/decisions.json`, and `rollback-to-closeout/evidence.json`.'
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload coverage report
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
