@@ -57,6 +57,9 @@ jobs:
             reports/rollback-to-closeout/closeout.json
           jq -e '.options[0].projected_finish == .latest_rollback_start and .options[0].rollback_slack_seconds == 0' \
             reports/parallel-validation/recovery-options.json
+          jq -e '[.[].decision] == ["proceed", "hold", "roll_back"]' reports/rollback-to-closeout/decisions.json
+          jq -e 'length == 3 and all(.[]; .status == "verified" and .differences == [] and
+                 (.files.checks.sha256 | test("^[a-f0-9]{64}$")))' reports/rollback-to-closeout/evidence.json
           cat reports/walkthrough.md >> "$GITHUB_STEP_SUMMARY"
       - name: Upload the lab walkthrough and JSON reports
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

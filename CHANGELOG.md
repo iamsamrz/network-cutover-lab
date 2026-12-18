@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Export standalone cutover decisions and their evidence verification records from the one-command replay.
+
 ## [v1.0.0](https://github.com/iamsamrz/network-cutover-lab/releases/tag/v1.0.0)
 
 - Replay the fictional two-site rollback through verified decisions, recovery, handoff, and closeout.
