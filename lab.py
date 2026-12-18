@@ -90,6 +90,10 @@ def rollback_scenario(tools, folder):
             and all(step["verification"]["status"] == "verified" for step in timeline["steps"]),
             "expected three verified cutover decisions")
 
+    for filename, section in (("decisions.json", "decision"), ("evidence.json", "verification")):
+        records = [step[section] for step in timeline["steps"]]
+        (folder / filename).write_text(json.dumps(records, indent=2) + "\n", encoding="utf-8")
+
     common = ("--timeline", timeline_path, "--baseline", outcome / "examples/baseline.json",
               "--evaluator", evaluator, "--completed-at", COMPLETED)
     pending_path = folder / "pending-recovery.json"
@@ -182,6 +186,8 @@ def walkthrough(summary):
         "2. Assessed recovery. Site B had only a stale reading, so the handoff kept its routing neighbor open.",
         "3. Rechecked with a fresh passing observation. Closeout resolved Site B and reported **READY TO CLOSE**.", "",
         "Reports: [timeline](rollback-to-closeout/timeline.json), "
+        "[decisions](rollback-to-closeout/decisions.json), "
+        "[evidence verification](rollback-to-closeout/evidence.json), "
         "[handoff](rollback-to-closeout/handoff.json), and [closeout](rollback-to-closeout/closeout.json).", "",
         "## Parallel validation", "",
         "1. Prepared and recorded approval for the corrected retry. Start Gate reported **START**.",

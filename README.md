@@ -3,11 +3,11 @@
 [![Tests](https://github.com/iamsamrz/network-cutover-lab/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/iamsamrz/network-cutover-lab/actions/workflows/tests.yml)
 [![Latest release](https://img.shields.io/github/v/release/iamsamrz/network-cutover-lab)](https://github.com/iamsamrz/network-cutover-lab/releases/latest)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![Python](https://img.shields.io/badge/python-3.9%2B-blue)](#quick-start)
+[![Python](https://img.shields.io/badge/python-3.9%2B-blue)](#one-command-two-site-replay)
 
 Run a fictional two-site network migration across the released cutover tools. The lab checks the scenario outcomes and saves a Markdown walkthrough alongside the JSON reports.
 
-## Quick start
+## One-command two-site replay
 
 Use Python 3.9 or later and Git. From the repository root, run:
 
@@ -28,6 +28,6 @@ In the fictional retry, continuing as planned finishes at 11:50 p.m. local time.
 
 ## Reports
 
-Open `reports/walkthrough.md` to follow both scenarios. `reports/summary.json` records the outcomes and pinned tool commits. The two scenario directories contain the JSON timeline, recovery and closeout reports, verified approval, start decision, progress forecast, and recovery options.
+Open `reports/walkthrough.md` to follow both scenarios. In `reports/rollback-to-closeout/`, `decisions.json` lists PROCEED, HOLD, and ROLL BACK in order, and `evidence.json` contains the corresponding verifier results and input hashes in the same order. `reports/summary.json` records the outcomes and pinned tool commits. The two scenario directories contain the JSON timeline, recovery and closeout reports, verified approval, start decision, progress forecast, and recovery options.
 
 GitHub Actions tests the lab on Python 3.9 and 3.14, runs both scenarios, and enforces 95% combined line and branch coverage. The replay uploads the **cutover-lab-reports** artifact and a separate coverage report. Download it from a completed [Tests workflow run](https://github.com/iamsamrz/network-cutover-lab/actions/workflows/tests.yml). See the [changelog](CHANGELOG.md) and [contribution guide](CONTRIBUTING.md).
