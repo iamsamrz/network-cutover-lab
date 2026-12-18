@@ -22,14 +22,14 @@ On the first run the lab downloads the v1.0.0 tool checkouts into `.tools/` and 
 From a writable directory without an existing `reports/` directory, run:
 
 ```sh
-docker run --rm --platform linux/amd64 --network none \
+docker run --rm --pull=always --network none \
   --user "$(id -u):$(id -g)" --volume "$PWD:/output" \
   ghcr.io/iamsamrz/network-cutover-lab:latest
 ```
 
-The image bundles Python and the pinned cutover tools. Docker pulls the image on first use. The replay itself runs offline and writes the Markdown walkthrough, JSON decisions, and evidence verification records to `reports/` in the mounted directory. Pass `--output another-directory` after the image name to keep an existing run.
+The image bundles Python and the pinned cutover tools. Docker selects the native Linux image for AMD64 or ARM64, including ARM64 on Apple silicon with Docker Desktop. The replay itself runs offline and writes the Markdown walkthrough, JSON decisions, and evidence verification records to `reports/` in the mounted directory. Pass `--output another-directory` after the image name to keep an existing run.
 
-See the [container package](https://github.com/users/iamsamrz/packages/container/package/network-cutover-lab) and the [Container replay workflow](https://github.com/iamsamrz/network-cutover-lab/actions/workflows/container.yml).
+Actions verifies each architecture on a native runner and compares the exported reports byte for byte before publishing. See the [container package](https://github.com/users/iamsamrz/packages/container/package/network-cutover-lab) and the [Container replay workflow](https://github.com/iamsamrz/network-cutover-lab/actions/workflows/container.yml).
 
 ## Scenarios
 

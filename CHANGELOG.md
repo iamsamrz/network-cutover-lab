@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Publish a single Docker tag for AMD64 and ARM64 after comparing reports from native runners byte for byte.
+
 - Publish an offline Docker image and verify its exported walkthrough, decisions, and evidence in GitHub Actions.
 
 - Export standalone cutover decisions and their evidence verification records from the one-command replay.
